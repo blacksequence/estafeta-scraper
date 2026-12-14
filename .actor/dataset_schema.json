@@ -1,0 +1,162 @@
+{
+  "actorSpecification": 1,
+  "title": "Estafeta Tracking Results",
+  "description": "Shipment tracking details scraped from estafeta.com. One item per tracking code or guide, including movement history, a human-readable Markdown rendering, and the electronic signature image when delivered.",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "trackingNumber": {
+        "type": ["string", "null"],
+        "title": "Tracking Number",
+        "description": "Estafeta tracking code or guide as submitted (normalized)",
+        "example": "9000000001"
+      },
+      "guide": {
+        "type": ["string", "null"],
+        "title": "Guide",
+        "description": "Full 22-character guide (número de guía) assigned to the shipment",
+        "example": "900000000001A000000002"
+      },
+      "trackingCode": {
+        "type": ["string", "null"],
+        "title": "Tracking Code",
+        "description": "Short 10-digit tracking code (código de rastreo)",
+        "example": "9000000001"
+      },
+      "deliveryService": {
+        "type": ["string", "null"],
+        "title": "Delivery Service",
+        "description": "Service shown by Estafeta, such as Terrestre or Dia Sig.",
+        "example": "Terrestre"
+      },
+      "status": {
+        "type": ["string", "null"],
+        "title": "Status",
+        "description": "Current status step, or the generated-label notice when Estafeta has not yet received the parcel",
+        "example": "Entregado"
+      },
+      "statusStep": {
+        "type": ["integer", "null"],
+        "title": "Status Step",
+        "description": "1-based index of the current status within the steps list; 0 when no step is active"
+      },
+      "steps": {
+        "type": "array",
+        "title": "Steps",
+        "description": "All status steps of the delivery pipeline",
+        "items": { "type": "string" }
+      },
+      "estimatedDeliveryDate": {
+        "type": ["string", "null"],
+        "title": "Estimated Delivery Date",
+        "description": "Scheduled delivery date as displayed by Estafeta (empty when not shown)",
+        "example": "02/07/2025"
+      },
+      "lastUpdate": {
+        "type": ["object", "null"],
+        "title": "Last Update",
+        "description": "Latest time, date, and location shown under the active status",
+        "properties": {
+          "time": { "type": "string" },
+          "date": { "type": "string" },
+          "location": { "type": "string" }
+        }
+      },
+      "movements": {
+        "type": "array",
+        "title": "Movements",
+        "description": "Tracking history entries with time, date, description, and location (newest first)",
+        "items": {
+          "type": "object",
+          "properties": {
+            "time": { "type": "string" },
+            "date": { "type": "string" },
+            "description": { "type": "string" },
+            "location": { "type": "string" }
+          }
+        }
+      },
+      "electronicSignature": {
+        "type": ["object", "null"],
+        "title": "Electronic Signature",
+        "description": "Firma electrónica image as base64 data URI with mimeType and bytes; present only when delivered",
+        "properties": {
+          "dataUri": { "type": "string" },
+          "mimeType": { "type": "string" },
+          "bytes": { "type": "integer" }
+        }
+      },
+      "candidates": {
+        "type": "array",
+        "title": "Candidates",
+        "description": "Guides returned when a 10-digit tracking code matches more than one shipment",
+        "items": {
+          "type": "object",
+          "properties": {
+            "guide": { "type": ["string", "null"] },
+            "trackingCode": { "type": ["string", "null"] },
+            "service": { "type": ["string", "null"] },
+            "status": { "type": ["string", "null"] }
+          }
+        }
+      },
+      "markdown": {
+        "type": "string",
+        "title": "Markdown",
+        "description": "Human-readable Markdown rendering of the record (present when markdownOutput is true)"
+      },
+      "sourceUrl": {
+        "type": ["string", "null"],
+        "title": "Source URL",
+        "description": "Tracking page URL the record was scraped from",
+        "example": "https://cs.estafeta.com/es/Tracking/searchByGet?wayBill=900000000001A000000002&wayBillType=1&isShipmentDetail=True"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At",
+        "description": "ISO 8601 timestamp of extraction"
+      },
+      "error": {
+        "type": "string",
+        "title": "Error",
+        "description": "Set to invalid_input, not_found, multiple_shipments, request_failed, or extraction_failed when no tracking record was produced"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "One row per tracking number with guide, status, service, and timestamps.",
+      "transformation": {
+        "fields": [
+          "trackingNumber",
+          "guide",
+          "trackingCode",
+          "deliveryService",
+          "status",
+          "statusStep",
+          "estimatedDeliveryDate",
+          "error",
+          "scrapedAt",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "trackingNumber": { "label": "Tracking Number", "format": "text" },
+          "guide": { "label": "Guide", "format": "text" },
+          "trackingCode": { "label": "Tracking Code", "format": "text" },
+          "deliveryService": { "label": "Service", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "statusStep": { "label": "Step", "format": "number" },
+          "estimatedDeliveryDate": { "label": "Scheduled Delivery", "format": "text" },
+          "error": { "label": "Error", "format": "text" },
+          "scrapedAt": { "label": "Scraped At", "format": "date" },
+          "sourceUrl": { "label": "Source URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

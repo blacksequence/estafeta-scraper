@@ -1,0 +1,14 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "estafeta-scraper",
+  "title": "Estafeta Tracking Scraper",
+  "description": "Scrapes shipment tracking details from estafeta.com for one or more tracking codes or guides and outputs structured JSON.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.ide.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Estafeta Tracking Scraper Output",
+  "description": "One dataset item per tracking number: guide, tracking code, service, status, steps, scheduled delivery date, movement history, electronic signature (when delivered), and a Markdown rendering. Items that cannot be resolved contain an error field instead.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Dataset",
+      "description": "Tracking results, one item per input tracking number",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

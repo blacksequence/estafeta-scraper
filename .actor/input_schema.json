@@ -1,0 +1,32 @@
+{
+  "$schema": "https://apify.com/schemas/v1/input.ide.json",
+  "title": "Estafeta Tracking Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "trackingNumbers": {
+      "title": "Tracking numbers",
+      "type": "array",
+      "description": "List of Estafeta 10-digit tracking codes or 22-character guides to look up, e.g. [\"1172614482\"].",
+      "editor": "stringList",
+      "default": ["9000000001"],
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "markdownOutput": {
+      "title": "Markdown output",
+      "type": "boolean",
+      "description": "Append a human-readable Markdown rendering to each output object (\"markdown\" field) and to stdout.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Optional proxy settings. The site is public; proxies are usually not required.",
+      "editor": "proxy",
+      "default": { "useApifyProxy": false }
+    }
+  },
+  "required": ["trackingNumbers"]
+}
