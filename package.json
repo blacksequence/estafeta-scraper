@@ -7,7 +7,7 @@
     "node": ">=20.18.1"
   },
   "dependencies": {
-    "apify": "^3.8.0",
+    "apify": "^4.0.0",
     "cheerio": "^1.0.0",
     "ky": "^2.3.0",
     "undici": "^8.14.1"
