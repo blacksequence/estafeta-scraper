@@ -9,7 +9,7 @@
   "dependencies": {
     "apify": "^3.8.0",
     "cheerio": "^1.0.0",
-    "ky": "^1.14.0",
+    "ky": "^2.3.0",
     "undici": "^8.14.1"
   },
   "scripts": {
