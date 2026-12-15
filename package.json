@@ -4,12 +4,12 @@
   "type": "module",
   "description": "Scrapes shipment tracking details from estafeta.com and outputs structured JSON.",
   "engines": {
-    "node": ">=20.18.1"
+    "node": ">=22.19.0"
   },
   "dependencies": {
     "apify": "^4.0.0",
     "cheerio": "^1.0.0",
-    "ky": "^1.14.0",
+    "ky": "^2.3.0",
     "undici": "^8.14.1"
   },
   "scripts": {

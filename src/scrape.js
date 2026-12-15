@@ -47,7 +47,7 @@ export function createEstafetaClient(options = {}) {
   const dispatcher = options.proxyUrl ? new ProxyAgent({ uri: options.proxyUrl }) : undefined;
 
   const http = ky.create({
-    prefixUrl: baseUrl,
+    baseUrl: `${baseUrl}/`,
     timeout,
     retry: {
       limit: retryLimit,
