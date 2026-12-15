@@ -1,11 +1,16 @@
-import { Actor, log } from 'apify';
+import { Actor, ActorInputError, log } from 'apify';
 
 import { formatTrackingMarkdown } from './format.js';
 import { createEstafetaClient } from './scrape.js';
 
 await Actor.init();
 
-const input = (await Actor.getInput()) ?? {};
+let input = {};
+try {
+  input = (await Actor.getInput()) ?? {};
+} catch (error) {
+  if (!(error instanceof ActorInputError) || error.code !== 'NOT_FOUND') throw error;
+}
 const cliNumbers = process.argv
   .slice(2)
   .flatMap((argument) => argument.split(','))
