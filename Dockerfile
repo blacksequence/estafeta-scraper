@@ -1,4 +1,4 @@
-FROM apify/actor-node:22
+FROM apify/actor-node:24
 
 COPY --chown=myuser:myuser package*.json ./
 RUN npm --quiet set progress=false \
